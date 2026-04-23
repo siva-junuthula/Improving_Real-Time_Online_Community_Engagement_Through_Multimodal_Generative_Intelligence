@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI‑Enhanced Discord | professional suite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --yellow: #FCC61D;
+            --black: #000000;
+            --white: #F7F7F7;
+            --black-soft: #111111;
+            --black-mid: #1A1A1A;
+            --black-card: #222222;
+            --border: rgba(252, 198, 29, 0.18);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        header {
+            background-color: var(--black);
+            border-bottom: 2px solid var(--yellow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0.9rem 2.5rem;
+        }
+
+        .navbar h1 {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            white-space: nowrap;
+        }
+
+        /* Discord logo in navbar */
+        .navbar-discord-logo {
+            width: 26px;
+            height: 26px;
+            flex-shrink: 0;
+        }
+
+        .navbar-discord-logo path {
+            fill: var(--yellow);
+        }
+
+        .navbar ul {
+            display: flex;
+            gap: 0.4rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar li { list-style: none; margin: 0; padding: 0; display: flex; }
+
+        .navbar ul li a {
+            all: unset;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--white);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            padding: 0.45rem 1rem;
+            border-radius: 4px;
+            border: 1px solid transparent;
+            transition: background-color 0.15s ease, color 0.15s ease;
+            cursor: pointer;
+        }
+
+        .navbar ul li a i { font-size: 0.82rem; color: var(--yellow); }
+
+        .navbar ul li a:hover {
+            background-color: var(--yellow);
+            color: var(--black);
+            border-color: var(--yellow);
+        }
+
+        .navbar ul li a:hover i { color: var(--black); }
+
+        /* HERO STRIP */
+        .hero-text {
+            background-color: var(--yellow);
+            text-align: center;
+            padding: 0.55rem 1rem;
+        }
+
+        .hero-text p {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--black);
+            letter-spacing: 0.3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        /* PAGE BODY */
+        .page-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* WELCOME — used in home.html */
+        .home-welcome {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .welcome-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 70px;
+            height: 70px;
+            background-color: var(--yellow);
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .welcome-icon i { font-size: 1.9rem; color: var(--black); }
+
+        .home-welcome h2 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -0.03em;
+            margin-bottom: 0.5rem;
+        }
+
+        .home-welcome h2 span { color: var(--yellow); }
+
+        .welcome-divider {
+            width: 44px;
+            height: 3px;
+            background-color: var(--yellow);
+            margin: 1rem auto 1.25rem;
+            border-radius: 2px;
+        }
+
+        .home-welcome p {
+            font-size: 1.05rem;
+            color: rgba(247, 247, 247, 0.55);
+            max-width: 460px;
+            margin: 0 auto;
+        }
+
+        /* CHILD PAGE CONTAINER */
+        .page-container {
+            flex: 1;
+            width: 100%;
+            max-width: 1100px;
+            margin: 2.5rem auto;
+            padding: 0 2rem;
+        }
+
+        .page-container .content-card {
+            background-color: var(--black-mid);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2.5rem 3rem;
+            width: 100%;
+        }
+
+        .page-container .content-card.narrow {
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .page-container .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .page-container .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .page-container .page-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: -0.02em;
+            margin-bottom: 0.25rem;
+        }
+
+        .page-container .page-title span { color: var(--yellow); }
+
+        .page-container .page-subtitle {
+            font-size: 0.95rem;
+            color: rgba(247, 247, 247, 0.45);
+            margin-bottom: 2rem;
+        }
+
+        .page-title-bar {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .page-container label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: rgba(247, 247, 247, 0.7);
+            margin-bottom: 0.4rem;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .page-container input,
+        .page-container select,
+        .page-container textarea {
+            width: 100%;
+            background-color: var(--black-card);
+            border: 1px solid var(--border);
+            color: var(--white);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            padding: 0.65rem 1rem;
+            border-radius: 4px;
+            outline: none;
+            transition: border-color 0.15s ease;
+            margin-bottom: 1.25rem;
+        }
+
+        .page-container input:focus,
+        .page-container select:focus,
+        .page-container textarea:focus {
+            border-color: var(--yellow);
+        }
+
+        .page-container button[type="submit"],
+        .page-container .btn-primary {
+            all: unset;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: var(--yellow);
+            color: var(--black);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            padding: 0.65rem 1.75rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+            width: 100%;
+            text-align: center;
+        }
+
+        .page-container button[type="submit"]:hover,
+        .page-container .btn-primary:hover {
+            background-color: #e0ac00;
+        }
+
+        .page-container .alert {
+            padding: 0.75rem 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            border-left: 3px solid var(--yellow);
+            background-color: rgba(252, 198, 29, 0.08);
+            color: var(--white);
+        }
+
+        .page-container .alert.error {
+            border-left-color: #e05252;
+            background-color: rgba(224, 82, 82, 0.08);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 1.1rem 2rem;
+            background-color: var(--black-soft);
+            border-top: 2px solid var(--yellow);
+            color: var(--white);
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+        }
+
+        footer i { color: var(--yellow); font-size: 0.85rem; }
+        footer p { opacity: 0.6; }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .page-container .grid-3 { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; padding: 0.85rem 1.5rem; gap: 0.75rem; }
+            .navbar h1 { font-size: 1.25rem; }
+            .navbar ul { flex-wrap: wrap; justify-content: center; gap: 0.35rem; }
+            .navbar ul li a { font-size: 0.82rem; padding: 0.4rem 0.85rem; }
+            .page-container { margin: 1.75rem auto; padding: 0 1.25rem; }
+            .page-container .content-card { padding: 1.75rem 1.5rem; }
+            .page-container .grid-2,
+            .page-container .grid-3 { grid-template-columns: 1fr; }
+            .home-welcome h2 { font-size: 2.4rem; }
+        }
+
+        @media (max-width: 480px) {
+            .home-welcome h2 { font-size: 2rem; }
+            .welcome-icon { width: 60px; height: 60px; }
+            .welcome-icon i { font-size: 1.6rem; }
+            .page-container .content-card { padding: 1.25rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <h1>
+                <!-- Discord SVG logo replacing the robot icon -->
+                <svg class="navbar-discord-logo" viewBox="0 0 127.14 96.36" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
+                </svg>
+                AI‑Enhanced Discord
+            </h1>
+            <ul>
+                <li><a href="{% url 'base' %}"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="{% url 'UserLoginCheck' %}"><i class="fas fa-sign-in-alt"></i> User Login</a></li>
+                <li><a href="{% url 'register' %}"><i class="fas fa-user-plus"></i> User Register</a></li>
+                <li><a href="{% url 'AdminLoginCheck' %}"><i class="fas fa-user-shield"></i> Admin</a></li>
+            </ul>
+        </div>
+        <div class="hero-text">
+            <p><i class="fas fa-magic"></i> Enhancing user interaction on Discord with intelligent AI</p>
+        </div>
+    </header>
+
+    <div class="page-body">
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>
+        <i class="fas fa-crown"></i>
+        <p>© 2025 AI-Enhanced Discord Interaction. All rights reserved.</p>
+        <i class="fas fa-code-branch"></i>
+    </footer>
+
+</body>
+</html>

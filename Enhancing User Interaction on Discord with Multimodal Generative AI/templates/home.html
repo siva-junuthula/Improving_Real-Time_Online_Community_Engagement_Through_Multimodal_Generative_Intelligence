@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div id="dot-cursor"></div>
+<div id="blast-container"></div>
+
+<style>
+    #dot-cursor {
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        width: 10px;
+        height: 10px;
+        background-color: #FCC61D;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        top: -100px;
+        left: -100px;
+        opacity: 1;
+        transition: opacity 0.15s ease;
+        will-change: left, top;
+    }
+
+    .blast-particle {
+        position: fixed;
+        pointer-events: none;
+        z-index: 9998;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background-color: #FCC61D;
+        transform: translate(-50%, -50%);
+        animation: blast-out 0.32s ease-out forwards;
+    }
+
+    @keyframes blast-out {
+        0%   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0); }
+    }
+
+    #dot-cursor.popping {
+        animation: pop-in 0.18s ease-out forwards;
+    }
+
+    @keyframes pop-in {
+        0%   { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+        65%  { transform: translate(-50%, -50%) scale(1.4); opacity: 1; }
+        100% { transform: translate(-50%, -50%) scale(1);   opacity: 1; }
+    }
+</style>
+
+<div class="home-welcome">
+    <div class="welcome-icon">
+        <i class="fas fa-hand-peace"></i>
+    </div>
+    <h2>Welcome <span>.</span></h2>
+    <div class="welcome-divider"></div>
+    <p>Experience the future of Discord with AI-powered interactions</p>
+</div>
+
+<script>
+    const dot = document.getElementById('dot-cursor');
+    const blastContainer = document.getElementById('blast-container');
+    let mouseX = -100, mouseY = -100;
+    let hidden = false;
+
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        if (!hidden) {
+            dot.style.left = mouseX + 'px';
+            dot.style.top  = mouseY + 'px';
+        }
+    });
+
+    document.addEventListener('mouseover', (e) => {
+        const isClickable = e.target.closest('a, button, input, select, textarea, label');
+        if (isClickable) { dot.style.opacity = '0'; hidden = true; }
+        else             { dot.style.opacity = '1'; hidden = false; }
+    });
+
+    document.addEventListener('mouseleave', () => { dot.style.opacity = '0'; });
+    document.addEventListener('mouseenter', () => { if (!hidden) dot.style.opacity = '1'; });
+
+    document.addEventListener('click', (e) => {
+        if (hidden) return;
+        const cx = e.clientX, cy = e.clientY;
+
+        dot.style.opacity = '0';
+        dot.classList.remove('popping');
+
+        for (let i = 0; i < 10; i++) {
+            const p = document.createElement('div');
+            p.classList.add('blast-particle');
+            const angle = (i / 10) * 2 * Math.PI;
+            const dist  = 20 + Math.random() * 18;
+            p.style.left = cx + 'px';
+            p.style.top  = cy + 'px';
+            p.style.setProperty('--dx', (Math.cos(angle) * dist) + 'px');
+            p.style.setProperty('--dy', (Math.sin(angle) * dist) + 'px');
+            blastContainer.appendChild(p);
+            setTimeout(() => p.remove(), 340);
+        }
+
+        setTimeout(() => {
+            dot.style.left = mouseX + 'px';
+            dot.style.top  = mouseY + 'px';
+            dot.style.opacity = '1';
+            void dot.offsetWidth;
+            dot.classList.add('popping');
+            setTimeout(() => dot.classList.remove('popping'), 180);
+        }, 280);
+    });
+</script>
+
+{% endblock %}

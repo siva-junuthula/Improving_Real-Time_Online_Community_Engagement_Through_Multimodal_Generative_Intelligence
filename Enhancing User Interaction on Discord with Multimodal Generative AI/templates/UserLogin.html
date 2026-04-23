@@ -1,0 +1,176 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .login-outer {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem 2rem;
+        width: 100%;
+    }
+
+    .login-wrapper {
+        width: 100%;
+        max-width: 720px;
+        background-color: #1A1A1A;
+        border: 1px solid rgba(252, 198, 29, 0.18);
+        border-radius: 8px;
+        padding: 1.75rem 2.5rem;
+    }
+
+    .login-form h1 {
+        font-weight: 700;
+        font-size: 1.4rem;
+        letter-spacing: -0.02em;
+        margin-bottom: 0;
+        color: #F7F7F7;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+    }
+
+    .login-form h1 i {
+        color: #FCC61D;
+        font-size: 1.2rem;
+    }
+
+    .form-divider {
+        width: 36px;
+        height: 3px;
+        background-color: #FCC61D;
+        margin: 0.5rem 0 1.25rem;
+        border-radius: 2px;
+    }
+
+    /* Two-column layout for fields */
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 1.5rem;
+    }
+
+    .form-col {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .login-form label {
+        display: block;
+        margin-bottom: 0.35rem;
+        font-weight: 600;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: rgba(247, 247, 247, 0.6);
+    }
+
+    .login-form input {
+        width: 100%;
+        padding: 0.55rem 0.9rem;
+        background-color: #222222;
+        border: 1px solid rgba(252, 198, 29, 0.18);
+        border-radius: 4px;
+        color: #F7F7F7;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.92rem;
+        outline: none;
+        transition: border-color 0.15s ease;
+        box-sizing: border-box;
+    }
+
+    .login-form input:focus {
+        border-color: #FCC61D;
+    }
+
+    .login-form input::placeholder {
+        color: rgba(247, 247, 247, 0.22);
+    }
+
+    /* Button row */
+    .form-actions {
+        margin-top: 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .login-form button {
+        padding: 0.6rem 2rem;
+        background-color: #FCC61D;
+        color: #000000;
+        border: none;
+        border-radius: 4px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        white-space: nowrap;
+    }
+
+    .login-form button i { font-size: 0.85rem; color: #000000; }
+    .login-form button:hover  { background-color: #e0ac00; }
+    .login-form button:active { background-color: #c99900; }
+
+    .text-danger {
+        margin-top: 0.75rem;
+        padding: 0.6rem 0.9rem;
+        background-color: rgba(224, 82, 82, 0.08);
+        border-left: 3px solid #e05252;
+        border-radius: 4px;
+        color: #F7F7F7;
+        font-size: 0.85rem;
+        list-style: none;
+    }
+
+    .text-danger i { color: #e05252; margin-right: 5px; }
+
+    @media (max-width: 600px) {
+        .login-outer { padding: 1rem; }
+        .form-grid { grid-template-columns: 1fr; }
+        .login-wrapper { padding: 1.25rem 1.25rem; }
+    }
+</style>
+
+<div class="login-outer">
+    <div class="login-wrapper">
+        <form method="POST" action="{% url 'UserLoginCheck' %}" class="login-form">
+            {% csrf_token %}
+
+            <h1><i class="fas fa-sign-in-alt"></i> User Login</h1>
+            <div class="form-divider"></div>
+
+            <div class="form-grid">
+                <div class="form-col">
+                    <label for="loginid">Login ID</label>
+                    <input type="text" name="loginid" id="loginid" placeholder="e.g., john_doe" required>
+                </div>
+                <div class="form-col">
+                    <label for="password">Password</label>
+                    <input type="password" name="password" id="password" placeholder="··········" required>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit">
+                    <i class="fas fa-arrow-right"></i> Sign In
+                </button>
+            </div>
+
+            {% if messages %}
+            <div class="text-danger">
+                <i class="fas fa-circle-exclamation"></i>
+                {% for message in messages %}
+                    {{ message }}<br>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </form>
+    </div>
+</div>
+{% endblock %}

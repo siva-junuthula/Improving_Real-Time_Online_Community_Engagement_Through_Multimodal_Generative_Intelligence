@@ -1,0 +1,516 @@
+{% extends 'users/Userbase.html' %}
+
+{% block content %}
+<style>
+    .ai-bot-container {
+        background-color: #1A1A1A;
+        border: 1px solid rgba(252, 198, 29, 0.18);
+        border-radius: 12px;
+        padding: 2rem 2.5rem;
+        width: 100%;
+        max-width: 800px;
+        margin: 2rem auto;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .ai-bot-container h2 {
+        font-size: 1.6rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        background: linear-gradient(135deg, #F7F7F7 0%, #FCC61D 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 0;
+        font-family: 'Inter', 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .ai-circle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: rgba(252, 198, 29, 0.1);
+        border: 2px solid #FCC61D;
+        font-size: 0.75rem;
+        font-weight: 800;
+        color: #FCC61D;
+        letter-spacing: -0.5px;
+        line-height: 1;
+        flex-shrink: 0;
+        -webkit-text-fill-color: #FCC61D;
+    }
+
+    .title-divider {
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(90deg, #FCC61D 0%, rgba(252, 198, 29, 0.3) 100%);
+        margin: 1rem 0 2rem;
+        border-radius: 4px;
+    }
+
+    /* FORM */
+    .ai-bot-form {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .ai-bot-form label {
+        color: #F7F7F7;
+        font-weight: 600;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-family: 'Inter', 'DM Sans', sans-serif;
+    }
+
+    .ai-bot-form label i {
+        color: #FCC61D;
+        margin-right: 8px;
+        font-size: 0.85rem;
+    }
+
+    .ai-bot-form textarea {
+        width: 100%;
+        padding: 1rem 1.2rem;
+        background-color: #222222;
+        border: 1px solid rgba(252, 198, 29, 0.18);
+        border-radius: 8px;
+        color: #F7F7F7;
+        font-family: 'Inter', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 0.95rem;
+        transition: all 0.2s ease;
+        box-sizing: border-box;
+        resize: vertical;
+        min-height: 120px;
+        line-height: 1.6;
+        outline: none;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .ai-bot-form textarea:focus {
+        border-color: #FCC61D;
+        box-shadow: 0 0 0 3px rgba(252, 198, 29, 0.1);
+    }
+
+    .ai-bot-form textarea::placeholder {
+        color: rgba(247, 247, 247, 0.3);
+        font-weight: 400;
+    }
+
+    .ai-bot-form input[type="file"] {
+        width: 100%;
+        padding: 0.7rem 1rem;
+        background-color: #222222;
+        border: 1px solid rgba(252, 198, 29, 0.18);
+        border-radius: 8px;
+        color: #F7F7F7;
+        font-family: 'Inter', 'DM Sans', sans-serif;
+        font-size: 0.9rem;
+        cursor: pointer;
+        outline: none;
+        transition: all 0.2s ease;
+    }
+
+    .ai-bot-form input[type="file"]:focus {
+        border-color: #FCC61D;
+        box-shadow: 0 0 0 3px rgba(252, 198, 29, 0.1);
+    }
+
+    .ai-bot-form input[type="file"]::file-selector-button {
+        background: linear-gradient(135deg, #FCC61D 0%, #e0ac00 100%);
+        border: none;
+        border-radius: 6px;
+        color: #000000;
+        padding: 0.5rem 1.2rem;
+        margin-right: 1rem;
+        font-family: 'Inter', 'DM Sans', sans-serif;
+        font-weight: 600;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .ai-bot-form input[type="file"]::file-selector-button:hover {
+        background: linear-gradient(135deg, #e0ac00 0%, #c99900 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .ai-bot-form button {
+        padding: 0.8rem 2.5rem;
+        background: linear-gradient(135deg, #FCC61D 0%, #e0ac00 100%);
+        color: #000000;
+        border: none;
+        border-radius: 8px;
+        font-family: 'Inter', 'DM Sans', sans-serif;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 0.5rem;
+        width: fit-content;
+        box-shadow: 0 4px 12px rgba(252, 198, 29, 0.2);
+        letter-spacing: 0.3px;
+    }
+
+    .ai-bot-form button i {
+        font-size: 0.95rem;
+        color: #000000;
+    }
+
+    .ai-bot-form button:hover {
+        background: linear-gradient(135deg, #e0ac00 0%, #c99900 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(252, 198, 29, 0.3);
+    }
+
+    .ai-bot-form button:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 8px rgba(252, 198, 29, 0.2);
+    }
+
+    /* RESULT SECTION */
+    .result-section {
+        display: none;
+        flex-direction: column;
+        gap: 1.5rem;
+        margin-top: 2.5rem;
+        padding-top: 2rem;
+        border-top: 2px solid rgba(252, 198, 29, 0.15);
+        animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-section.visible { display: flex; }
+
+    .result-card {
+        background: linear-gradient(135deg, #222222 0%, #1f1f1f 100%);
+        border: 1px solid rgba(252, 198, 29, 0.15);
+        border-radius: 12px;
+        padding: 2rem 2.25rem;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    .result-card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 0.5rem;
+    }
+
+    .result-card-header h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #F7F7F7;
+        font-family: 'Inter', 'DM Sans', sans-serif;
+        letter-spacing: -0.02em;
+        margin: 0;
+    }
+
+    .result-card-header i {
+        color: #FCC61D;
+        font-size: 1.2rem;
+        background: rgba(252, 198, 29, 0.1);
+        padding: 8px;
+        border-radius: 8px;
+    }
+
+    .result-divider {
+        width: 40px;
+        height: 3px;
+        background: linear-gradient(90deg, #FCC61D 0%, rgba(252, 198, 29, 0.3) 100%);
+        margin: 1rem 0 1.5rem;
+        border-radius: 4px;
+    }
+
+    .result-text {
+        font-family: 'Inter', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Georgia, serif;
+        font-weight: 400;
+        color: rgba(247, 247, 247, 0.95);
+        font-size: 1.05rem;
+        line-height: 1.8;
+        letter-spacing: 0.2px;
+        word-wrap: break-word;
+        white-space: pre-wrap;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    .result-text strong {
+        font-weight: 700;
+        color: #FCC61D;
+        background: linear-gradient(135deg, #FCC61D 0%, #ffd700 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-size: 1.1rem;
+        letter-spacing: -0.01em;
+        text-shadow: 0 2px 4px rgba(252, 198, 29, 0.1);
+    }
+
+    .result-image {
+        display: block;
+        max-width: 100%;
+        width: 350px;
+        border-radius: 12px;
+        border: 2px solid rgba(252, 198, 29, 0.2);
+        margin: 0 auto;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+    }
+
+    .result-image:hover {
+        transform: scale(1.02);
+        border-color: #FCC61D;
+        box-shadow: 0 12px 28px rgba(252, 198, 29, 0.2);
+    }
+
+    .btn-try-again {
+        all: unset;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0.7rem 1.8rem;
+        background: linear-gradient(135deg, transparent 0%, rgba(252, 198, 29, 0.05) 100%);
+        color: #F7F7F7;
+        font-family: 'Inter', 'DM Sans', sans-serif;
+        font-size: 0.95rem;
+        font-weight: 500;
+        border-radius: 8px;
+        border: 1px solid rgba(252, 198, 29, 0.3);
+        cursor: pointer;
+        transition: all 0.2s ease;
+        letter-spacing: 0.3px;
+    }
+
+    .btn-try-again i {
+        color: #FCC61D;
+        font-size: 0.9rem;
+        transition: transform 0.2s ease;
+    }
+
+    .btn-try-again:hover {
+        border-color: #FCC61D;
+        color: #FCC61D;
+        background: rgba(252, 198, 29, 0.1);
+        transform: translateY(-1px);
+    }
+
+    .btn-try-again:hover i {
+        transform: rotate(-180deg);
+    }
+
+    @media (max-width: 600px) {
+        .ai-bot-container {
+            padding: 1.5rem 1.25rem;
+            margin: 1rem auto;
+            border-radius: 16px;
+        }
+
+        .ai-bot-form button {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .result-text {
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .result-text strong {
+            font-size: 1rem;
+        }
+
+        .result-image { width: 100%; }
+
+        .result-card {
+            padding: 1.5rem 1.25rem;
+        }
+    }
+
+    /* Print styles for better readability */
+    @media print {
+        .result-text {
+            color: #000;
+            font-size: 12pt;
+        }
+        .result-text strong {
+            color: #000;
+            -webkit-text-fill-color: #000;
+        }
+    }
+</style>
+
+<div class="ai-bot-container">
+    <h2><span class="ai-circle">AI</span> AI Discord Bot</h2>
+    <div class="title-divider"></div>
+
+    <!-- FORM -->
+    <form method="post" enctype="multipart/form-data" class="ai-bot-form" id="generate-form">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label><i class="fas fa-pen-fancy"></i> Text Prompt</label>
+            <textarea name="text_prompt" rows="4" placeholder="Enter your prompt... (Use **bold text** for emphasis)">{{ request.POST.text_prompt }}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label><i class="fas fa-cloud-upload-alt"></i> Image Prompt (optional)</label>
+            <input type="file" name="image_prompt" accept="image/*">
+        </div>
+
+        <button type="submit">
+            <i class="fas fa-wand-magic"></i> Generate Response
+        </button>
+    </form>
+
+    <!-- RESULT SECTION -->
+    {% if response_text or uploaded_image_url %}
+    <div class="result-section visible" id="result-section">
+
+        {% if response_text %}
+        <div class="result-card">
+            <div class="result-card-header">
+                <i class="fas fa-robot"></i>
+                <h3>AI Response</h3>
+            </div>
+            <div class="result-divider"></div>
+            <div class="result-text" id="ai-response-text">{{ response_text|linebreaksbr }}</div>
+        </div>
+        {% endif %}
+
+        {% if uploaded_image_url %}
+        <div class="result-card">
+            <div class="result-card-header">
+                <i class="fas fa-camera-retro"></i>
+                <h3>Uploaded Image</h3>
+            </div>
+            <div class="result-divider"></div>
+            <img class="result-image" src="{{ uploaded_image_url }}" alt="Uploaded Image" loading="lazy">
+        </div>
+        {% endif %}
+
+        <div>
+            <button class="btn-try-again" onclick="clearAndReset()" type="button">
+                <i class="fas fa-rotate-left"></i> Clear & Try Again
+            </button>
+        </div>
+
+    </div>
+    {% endif %}
+
+</div>
+
+{% if response_text or uploaded_image_url %}
+<script>
+    // Advanced text formatting function - removes ** and makes text bold
+    function formatBoldText(text) {
+        if (!text) return '';
+
+        // First, escape any existing HTML to prevent XSS
+        let escaped = text.replace(/[&<>"]/g, function(match) {
+            if (match === '&') return '&amp;';
+            if (match === '<') return '&lt;';
+            if (match === '>') return '&gt;';
+            if (match === '"') return '&quot;';
+            return match;
+        });
+
+        // Convert **text** to <strong>text</strong> - removes the ** symbols completely
+        return escaped.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    // Apply formatting when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        const resultSection = document.getElementById('result-section');
+        const responseElement = document.getElementById('ai-response-text');
+
+        if (responseElement) {
+            // Store original text content (this gets the text without any HTML)
+            const originalText = responseElement.textContent || responseElement.innerText;
+
+            // Apply bold formatting - this removes ** and wraps content in <strong>
+            responseElement.innerHTML = formatBoldText(originalText);
+
+            // Add subtle animation to bold elements
+            const boldElements = responseElement.querySelectorAll('strong');
+            boldElements.forEach((el, index) => {
+                el.style.animation = `fadeIn 0.3s ease ${index * 0.1}s both`;
+            });
+        }
+
+        // Smooth scroll to result
+        if (resultSection) {
+            setTimeout(() => {
+                resultSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center',
+                    inline: 'nearest'
+                });
+            }, 200);
+        }
+    });
+
+    // Clear form and hide results
+    function clearAndReset() {
+        const resultSection = document.getElementById('result-section');
+        const form = document.getElementById('generate-form');
+
+        if (resultSection) {
+            resultSection.classList.remove('visible');
+
+            // Add fade out animation
+            resultSection.style.animation = 'fadeIn 0.3s reverse';
+            setTimeout(() => {
+                resultSection.style.animation = '';
+            }, 300);
+        }
+
+        if (form) {
+            form.reset();
+
+            // Clear textarea
+            const textarea = form.querySelector('textarea[name="text_prompt"]');
+            if (textarea) {
+                textarea.value = '';
+            }
+
+            // Clear file input
+            const fileInput = form.querySelector('input[type="file"]');
+            if (fileInput) {
+                fileInput.value = '';
+            }
+        }
+
+        // Smooth scroll back to form
+        document.querySelector('.ai-bot-form').scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+    }
+</script>
+{% endif %}
+
+{% endblock %}

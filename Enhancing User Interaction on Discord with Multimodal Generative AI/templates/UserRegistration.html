@@ -1,0 +1,256 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .registration-outer {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem 2rem;
+        width: 100%;
+    }
+
+    .registration-wrapper {
+        width: 100%;
+        max-width: 860px;
+        background-color: #1A1A1A;
+        border: 1px solid rgba(252, 198, 29, 0.18);
+        border-radius: 8px;
+        padding: 1.75rem 2.5rem;
+    }
+
+    .registration-form h1 {
+        font-weight: 700;
+        font-size: 1.4rem;
+        letter-spacing: -0.02em;
+        margin-bottom: 0;
+        color: #F7F7F7;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+    }
+
+    .registration-form h1 i {
+        color: #FCC61D;
+        font-size: 1.2rem;
+    }
+
+    .form-divider {
+        width: 36px;
+        height: 3px;
+        background-color: #FCC61D;
+        margin: 0.5rem 0 1.25rem;
+        border-radius: 2px;
+    }
+
+    /* three-column grid */
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 0.75rem 1.25rem;
+    }
+
+    .full-width  { grid-column: span 3; }
+    .span-2      { grid-column: span 2; }
+
+    .registration-form label {
+        display: block;
+        margin-bottom: 0.35rem;
+        font-weight: 600;
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        color: rgba(247, 247, 247, 0.6);
+    }
+
+    .registration-form input,
+    .registration-form select,
+    .registration-form textarea {
+        width: 100%;
+        padding: 0.55rem 0.9rem;
+        background-color: #222222;
+        border: 1px solid rgba(252, 198, 29, 0.18);
+        border-radius: 4px;
+        color: #F7F7F7;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.92rem;
+        outline: none;
+        transition: border-color 0.15s ease;
+        box-sizing: border-box;
+    }
+
+    .registration-form textarea {
+        resize: vertical;
+        min-height: 70px;
+    }
+
+    .registration-form input:focus,
+    .registration-form select:focus,
+    .registration-form textarea:focus {
+        border-color: #FCC61D;
+    }
+
+    .registration-form input::placeholder,
+    .registration-form textarea::placeholder {
+        color: rgba(247, 247, 247, 0.22);
+    }
+
+    .registration-form select {
+        appearance: none;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23F7F7F7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+        background-repeat: no-repeat;
+        background-position: right 0.9rem center;
+        background-size: 0.85rem;
+        padding-right: 2rem;
+        cursor: pointer;
+    }
+
+    /* hidden status field */
+    .registration-form input[name="status"] { display: none; }
+
+    /* button row */
+    .form-actions {
+        margin-top: 1.1rem;
+        grid-column: span 3;
+    }
+
+    .registration-form button {
+        padding: 0.6rem 2rem;
+        background-color: #FCC61D;
+        color: #000000;
+        border: none;
+        border-radius: 4px;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    .registration-form button i { font-size: 0.85rem; color: #000000; }
+    .registration-form button:hover  { background-color: #e0ac00; }
+    .registration-form button:active { background-color: #c99900; }
+
+    /* django field error lists */
+    .registration-form ul {
+        list-style: none;
+        padding: 0;
+        margin: 0.2rem 0 0;
+    }
+
+    .registration-form ul li {
+        font-size: 0.78rem;
+        color: #e05252;
+        margin-top: 0.2rem;
+    }
+
+    .text-danger {
+        margin-top: 0.75rem;
+        padding: 0.6rem 0.9rem;
+        background-color: rgba(224, 82, 82, 0.08);
+        border-left: 3px solid #e05252;
+        border-radius: 4px;
+        color: #F7F7F7;
+        font-size: 0.85rem;
+        grid-column: span 3;
+    }
+
+    .text-danger i { color: #e05252; margin-right: 5px; }
+
+    @media (max-width: 768px) {
+        .registration-outer { padding: 1rem; }
+        .form-grid { grid-template-columns: 1fr 1fr; }
+        .full-width { grid-column: span 2; }
+        .span-2     { grid-column: span 2; }
+        .form-actions { grid-column: span 2; }
+        .text-danger  { grid-column: span 2; }
+    }
+
+    @media (max-width: 500px) {
+        .form-grid { grid-template-columns: 1fr; }
+        .full-width, .span-2, .form-actions, .text-danger { grid-column: span 1; }
+        .registration-wrapper { padding: 1.25rem 1rem; }
+    }
+</style>
+
+<div class="registration-outer">
+    <div class="registration-wrapper">
+        <form action="{% url 'register' %}" method="POST" class="registration-form">
+            {% csrf_token %}
+
+            <h1><i class="fas fa-user-plus"></i> Create Account</h1>
+            <div class="form-divider"></div>
+
+            <div class="form-grid">
+
+                <div>
+                    <label for="name">Full Name</label>
+                    {{ form.name }}
+                </div>
+
+                <div>
+                    <label for="loginid">Login ID</label>
+                    {{ form.loginid }}
+                </div>
+
+                <div>
+                    <label for="password">Password</label>
+                    {{ form.password }}
+                </div>
+
+                <div>
+                    <label for="mobile">Mobile</label>
+                    {{ form.mobile }}
+                </div>
+
+                <div class="span-2">
+                    <label for="email">Email</label>
+                    {{ form.email }}
+                </div>
+
+                <div>
+                    <label for="locality">Locality</label>
+                    {{ form.locality }}
+                </div>
+
+                <div>
+                    <label for="city">City</label>
+                    {{ form.city }}
+                </div>
+
+                <div>
+                    <label for="state">State</label>
+                    {{ form.state }}
+                </div>
+
+                <div class="full-width">
+                    <label for="address">Address</label>
+                    {{ form.address }}
+                </div>
+
+                {{ form.status }}
+
+                <div class="form-actions">
+                    <button type="submit">
+                        <i class="fas fa-check-circle"></i> Register
+                    </button>
+                </div>
+
+                {% if messages %}
+                <div class="text-danger">
+                    <i class="fas fa-circle-exclamation"></i>
+                    {% for message in messages %}
+                        {{ message }}<br>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

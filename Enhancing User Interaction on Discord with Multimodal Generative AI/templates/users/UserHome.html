@@ -1,0 +1,150 @@
+{% extends 'users/Userbase.html' %}
+
+{% block content %}
+<style>
+    .user-home-box {
+        background-color: #1A1A1A;
+        border: 1px solid rgba(252, 198, 29, 0.18);
+        border-radius: 8px;
+        padding: 2.5rem 3rem;
+        width: 100%;
+        max-width: 600px;
+        text-align: center;
+        margin: 3rem auto;
+    }
+
+    .user-icon-box {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 64px;
+        height: 64px;
+        background-color: #FCC61D;
+        border-radius: 8px;
+        margin-bottom: 1.25rem;
+    }
+
+    .user-icon-box i {
+        font-size: 1.75rem;
+        color: #000000;
+    }
+
+    .user-home-box h2 {
+        color: #F7F7F7;
+        font-size: 1.6rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.4rem;
+    }
+
+    .user-home-box h2 span { color: #FCC61D; }
+
+    .title-divider {
+        width: 36px;
+        height: 3px;
+        background-color: #FCC61D;
+        margin: 0.6rem auto 1rem;
+        border-radius: 2px;
+    }
+
+    .user-home-box p {
+        color: rgba(247, 247, 247, 0.55);
+        font-size: 0.95rem;
+        margin-bottom: 2rem;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+        line-height: 1.7;
+    }
+
+    .user-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .user-home-box .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 0.6rem 1.75rem;
+        font-family: 'DM Sans', sans-serif;
+        font-weight: 700;
+        font-size: 0.92rem;
+        background-color: #FCC61D;
+        color: #000000;
+        text-decoration: none;
+        border-radius: 4px;
+        border: none;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+        white-space: nowrap;
+    }
+
+    .user-home-box .btn:hover  { background-color: #e0ac00; }
+    .user-home-box .btn:active { background-color: #c99900; }
+
+    .ai-circle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        border: 2px solid #000000;
+        font-size: 0.6rem;
+        font-weight: 800;
+        color: #000000;
+        letter-spacing: -0.5px;
+        line-height: 1;
+        flex-shrink: 0;
+    }
+
+    .user-home-box .btn-outline {
+        background-color: transparent;
+        color: #F7F7F7;
+        border: 1px solid rgba(252, 198, 29, 0.35);
+    }
+
+    .user-home-box .btn-outline i { color: #FCC61D; }
+
+    .user-home-box .btn-outline:hover {
+        background-color: transparent;
+        border-color: #FCC61D;
+        color: #FCC61D;
+    }
+
+    .user-home-box .btn-outline:hover i { color: #FCC61D; }
+
+    @media (max-width: 600px) {
+        .user-home-box { padding: 2rem 1.5rem; margin: 1.5rem auto; }
+        .user-actions { flex-direction: column; width: 100%; }
+        .user-home-box .btn { width: 100%; justify-content: center; }
+        .user-home-box h2 { font-size: 1.4rem; }
+    }
+</style>
+
+<div class="user-home-box">
+    <div class="user-icon-box">
+        <i class="fas fa-hand-peace"></i>
+    </div>
+
+    <h2>Welcome, <span>{{ request.session.loggeduser }}</span></h2>
+    <div class="title-divider"></div>
+
+    <p>Interact seamlessly with our AI-powered tools to enhance your Discord experience.</p>
+
+    <div class="user-actions">
+        <a href="{% url 'generate_docs' %}" class="btn">
+            <span class="ai-circle">AI</span>
+            Generate AI Interaction
+        </a>
+        <a href="{% url 'base' %}" class="btn btn-outline">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </div>
+</div>
+{% endblock %}
